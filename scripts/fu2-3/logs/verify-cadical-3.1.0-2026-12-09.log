@@ -1,0 +1,27 @@
+[lower bound D=13] verified 788970 pairs, 0 violations
+  (5, 5, 4)  sha256=a547b75ce9555ef8  VERIFIED_UNSAT solve=16.93s cake_lpr= 6.98s lrat=17.21MB
+  (6, 6, 2)  sha256=df5dab85643bbe79  VERIFIED_UNSAT solve=11.92s cake_lpr= 7.07s lrat=11.94MB
+  (6, 5, 3)  sha256=a661a37db4b4a62a  VERIFIED_UNSAT solve=12.79s cake_lpr= 7.09s lrat=12.06MB
+  (6, 4, 4)  sha256=23d1636a79e929d8  VERIFIED_UNSAT solve=11.41s cake_lpr= 7.16s lrat=10.87MB
+  (7, 7, 0)  sha256=ea26216c7c40caea  VERIFIED_UNSAT solve=17.52s cake_lpr= 6.98s lrat=20.24MB
+  (7, 6, 1)  sha256=b4a2298b6b171f90  VERIFIED_UNSAT solve=18.28s cake_lpr= 6.85s lrat=18.85MB
+  (7, 5, 2)  sha256=751c044dbaa00ca5  VERIFIED_UNSAT solve=17.66s cake_lpr= 6.93s lrat=17.38MB
+  (7, 4, 3)  sha256=213463558cd83c80  VERIFIED_UNSAT solve=11.90s cake_lpr= 7.11s lrat=11.34MB
+  (8, 6, 0)  sha256=68a6a9daf0b76f9f  VERIFIED_UNSAT solve=21.54s cake_lpr= 6.94s lrat=26.99MB
+  (8, 5, 1)  sha256=79d6ddf718ecf280  VERIFIED_UNSAT solve=17.06s cake_lpr= 6.95s lrat=18.77MB
+  (8, 4, 2)  sha256=435e5c925fce7086  VERIFIED_UNSAT solve=11.19s cake_lpr= 7.11s lrat=12.06MB
+  (8, 3, 3)  sha256=a18aa99bc9689716  VERIFIED_UNSAT solve=15.00s cake_lpr= 6.90s lrat=14.46MB
+  (9, 5, 0)  sha256=7b8fbedca620197c  VERIFIED_UNSAT solve=20.17s cake_lpr= 6.86s lrat=22.28MB
+  (9, 4, 1)  sha256=0a46a74530262910  VERIFIED_UNSAT solve=16.80s cake_lpr= 6.93s lrat=16.44MB
+  (9, 3, 2)  sha256=b5a1a2b8a0095f7d  VERIFIED_UNSAT solve=12.40s cake_lpr= 7.15s lrat=14.15MB
+  (10, 4, 0) sha256=4ed36fd5e9ee4cbe  VERIFIED_UNSAT solve=21.48s cake_lpr= 6.91s lrat=25.08MB
+  (10, 3, 1) sha256=ba9c065903b9346e  VERIFIED_UNSAT solve=17.02s cake_lpr= 6.97s lrat=17.17MB
+  (10, 2, 2) sha256=bea97a855c31f2f8  VERIFIED_UNSAT solve=15.75s cake_lpr= 7.00s lrat=17.20MB
+  (11, 3, 0) sha256=d1bc30de6d1260eb  VERIFIED_UNSAT solve=35.51s cake_lpr= 6.99s lrat=49.47MB
+  (11, 2, 1) sha256=80589aa49480944c  VERIFIED_UNSAT solve=17.19s cake_lpr= 6.97s lrat=19.47MB
+  (12, 2, 0) sha256=a44e12ddc09973b4  VERIFIED_UNSAT solve=26.46s cake_lpr= 7.23s lrat=36.91MB
+  (12, 1, 1) sha256=07987f560562ef23  VERIFIED_UNSAT solve=22.12s cake_lpr= 7.01s lrat=28.51MB
+  (13, 1, 0) sha256=32dfed4e3aed38cf  VERIFIED_UNSAT solve=28.67s cake_lpr= 7.16s lrat=42.64MB
+  (14, 0, 0) sha256=6a322688173b8fbf  VERIFIED_UNSAT solve=56.33s cake_lpr= 8.26s lrat=95.73MB
+SUMMARY: 24/24 VERIFIED_UNSAT in 69.54s (LRAT=577.2 MB)
+exit 0

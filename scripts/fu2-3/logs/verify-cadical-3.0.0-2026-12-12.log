@@ -1,0 +1,29 @@
+[lower bound D=13] verified 788970 pairs, 0 violations
+[tools] host Darwin arm64
+[tools] cadical 3.0.0 sha256=66b34e225d5661f8e9b33fb8f77f2e9ae4c5639d8fe2a19067edb06c6d97d9d8
+[tools] cake_lpr sha256=d23c413b1852eafd69d94e03bda1743e9c871c76f3ed600f735e8e0dfcf285a0
+  (5, 5, 4)  sha256=a547b75ce9555ef8  VERIFIED_UNSAT solve=31.28s cake_lpr=14.86s lrat=14.19MiB
+  (6, 6, 2)  sha256=df5dab85643bbe79  VERIFIED_UNSAT solve=44.67s cake_lpr=14.31s lrat=24.25MiB
+  (6, 5, 3)  sha256=a661a37db4b4a62a  VERIFIED_UNSAT solve=37.52s cake_lpr=14.22s lrat=19.03MiB
+  (6, 4, 4)  sha256=23d1636a79e929d8  VERIFIED_UNSAT solve=35.91s cake_lpr=14.24s lrat=16.95MiB
+  (7, 7, 0)  sha256=ea26216c7c40caea  VERIFIED_UNSAT solve=33.62s cake_lpr=14.40s lrat=18.49MiB
+  (7, 6, 1)  sha256=b4a2298b6b171f90  VERIFIED_UNSAT solve=30.86s cake_lpr=15.03s lrat=14.74MiB
+  (7, 5, 2)  sha256=751c044dbaa00ca5  VERIFIED_UNSAT solve=36.14s cake_lpr=14.13s lrat=17.15MiB
+  (7, 4, 3)  sha256=213463558cd83c80  VERIFIED_UNSAT solve=39.48s cake_lpr=14.47s lrat=19.98MiB
+  (8, 6, 0)  sha256=68a6a9daf0b76f9f  VERIFIED_UNSAT solve=37.33s cake_lpr=14.32s lrat=20.23MiB
+  (8, 5, 1)  sha256=79d6ddf718ecf280  VERIFIED_UNSAT solve=45.84s cake_lpr=14.46s lrat=26.22MiB
+  (8, 4, 2)  sha256=435e5c925fce7086  VERIFIED_UNSAT solve=49.14s cake_lpr=14.65s lrat=28.57MiB
+  (8, 3, 3)  sha256=a18aa99bc9689716  VERIFIED_UNSAT solve=38.87s cake_lpr=14.48s lrat=19.00MiB
+  (9, 5, 0)  sha256=7b8fbedca620197c  VERIFIED_UNSAT solve=47.84s cake_lpr=16.65s lrat=29.95MiB
+  (9, 4, 1)  sha256=0a46a74530262910  VERIFIED_UNSAT solve=40.08s cake_lpr=15.36s lrat=22.76MiB
+  (9, 3, 2)  sha256=b5a1a2b8a0095f7d  VERIFIED_UNSAT solve=39.42s cake_lpr=15.29s lrat=22.36MiB
+  (10, 4, 0) sha256=4ed36fd5e9ee4cbe  VERIFIED_UNSAT solve=41.29s cake_lpr=15.44s lrat=25.54MiB
+  (10, 3, 1) sha256=ba9c065903b9346e  VERIFIED_UNSAT solve=35.42s cake_lpr=15.11s lrat=20.94MiB
+  (10, 2, 2) sha256=bea97a855c31f2f8  VERIFIED_UNSAT solve=48.52s cake_lpr=18.19s lrat=31.03MiB
+  (11, 3, 0) sha256=d1bc30de6d1260eb  VERIFIED_UNSAT solve=66.37s cake_lpr=16.75s lrat=49.49MiB
+  (11, 2, 1) sha256=80589aa49480944c  VERIFIED_UNSAT solve=67.95s cake_lpr=16.47s lrat=48.54MiB
+  (12, 2, 0) sha256=a44e12ddc09973b4  VERIFIED_UNSAT solve=94.62s cake_lpr=15.92s lrat=73.17MiB
+  (12, 1, 1) sha256=07987f560562ef23  VERIFIED_UNSAT solve=63.77s cake_lpr=16.37s lrat=44.04MiB
+  (13, 1, 0) sha256=32dfed4e3aed38cf  VERIFIED_UNSAT solve=67.16s cake_lpr=16.12s lrat=61.17MiB
+  (14, 0, 0) sha256=6a322688173b8fbf  VERIFIED_UNSAT solve=84.75s cake_lpr=16.05s lrat=75.64MiB
+SUMMARY: 24/24 VERIFIED_UNSAT in 170.48s (LRAT=743.4 MiB)

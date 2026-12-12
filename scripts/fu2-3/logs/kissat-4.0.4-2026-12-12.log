@@ -1,0 +1,28 @@
+[lower bound D=13] verified 788970 pairs, 0 violations
+[tools] host Darwin arm64
+[tools] kissat 4.0.4 sha256=ef5bf56e6cf1cdfde8b679332a3f6d989b21fe67932bc4a7bd5824488bcba450
+  (5, 5, 4)  UNSAT rc=20 solve=57.97s
+  (6, 6, 2)  UNSAT rc=20 solve=73.47s
+  (6, 5, 3)  UNSAT rc=20 solve=61.18s
+  (6, 4, 4)  UNSAT rc=20 solve=65.55s
+  (7, 7, 0)  UNSAT rc=20 solve=74.88s
+  (7, 6, 1)  UNSAT rc=20 solve=76.75s
+  (7, 5, 2)  UNSAT rc=20 solve=58.19s
+  (7, 4, 3)  UNSAT rc=20 solve=65.47s
+  (8, 6, 0)  UNSAT rc=20 solve=75.54s
+  (8, 5, 1)  UNSAT rc=20 solve=64.02s
+  (8, 4, 2)  UNSAT rc=20 solve=63.29s
+  (8, 3, 3)  UNSAT rc=20 solve=58.12s
+  (9, 5, 0)  UNSAT rc=20 solve=64.41s
+  (9, 4, 1)  UNSAT rc=20 solve=74.48s
+  (9, 3, 2)  UNSAT rc=20 solve=62.78s
+  (10, 4, 0) UNSAT rc=20 solve=64.81s
+  (10, 3, 1) UNSAT rc=20 solve=77.95s
+  (10, 2, 2) UNSAT rc=20 solve=46.40s
+  (11, 3, 0) UNSAT rc=20 solve=71.99s
+  (11, 2, 1) UNSAT rc=20 solve=67.70s
+  (12, 2, 0) UNSAT rc=20 solve=66.22s
+  (12, 1, 1) UNSAT rc=20 solve=73.55s
+  (13, 1, 0) UNSAT rc=20 solve=74.35s
+  (14, 0, 0) UNSAT rc=20 solve=110.97s
+SUMMARY: kissat 24/24 UNSAT
