@@ -690,6 +690,10 @@ int main(int argc, char** argv) {
     else { fprintf(stderr, "bad arg %s\n", s.c_str()); return 2; }
   }
   if (D < 1 || K < 2 || K > 3) { fprintf(stderr, "need --D, K in {2,3}\n"); return 2; }
+  // The orbit pruning of --sym uses the symmetry group of the singleton pattern and ignores
+  // the --fix assignments, so the two together could report UNSAT for a satisfiable input
+  // (audit #22086, 2026-12-11: D = 6, case 6 0 0, fixes 53 1, 43 2, 42 0, 63 1).
+  if (useSym && !fixFile.empty()) { fprintf(stderr, "--fix with --sym is refused\n"); return 2; }
   useCnt = (heur == 2 || heur == 5 || heur == 6);
   chooseSymLAHook = chooseSymLA;
   N = 1 << D;

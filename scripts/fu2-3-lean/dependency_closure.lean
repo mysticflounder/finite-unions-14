@@ -4,7 +4,9 @@ import ClassicalSchur.FiniteUnionsTree.Fourteen
 Dependency closure of the proof of `FU₂(3) = 14`, by module.
 
 Prints, for every `ClassicalSchur` module, how many constants of the transitive closure of
-`finiteUnionsTwo_three` come from it, and the total number of constants.
+`finiteUnionsTwo_three` come from it, and the total number of constants. It raises an error
+if the root is missing or if a constant of the closure has "lrat" in its name, and prints
+`PASS` otherwise.
 
 It needs the oleans of `ClassicalSchur.FiniteUnionsTree.Fourteen`, so run it from `lean/` after
 `lake build ClassicalSchur.FiniteUnionsFourteenAudit`:
@@ -31,7 +33,7 @@ partial def closureLoop (env : Environment) (todo : List Name) (seen : NameSet) 
   let env ← getEnv
   let roots : List Name := [``ClassicalSchur.finiteUnionsTwo_three]
   for r in roots do
-    if (env.find? r).isNone then IO.println s!"MISSING ROOT {r}"
+    if (env.find? r).isNone then throwError s!"MISSING ROOT {r}"
   let s := closureLoop env roots {}
   let mut mods : Std.HashMap Name Nat := {}
   for n in s.toList do
@@ -42,3 +44,7 @@ partial def closureLoop (env : Environment) (todo : List Name) (seen : NameSet) 
   for (m, k) in mods.toList do
     IO.println s!"MODULE {m} {k}"
   IO.println s!"TOTAL CONSTANTS {s.size}"
+  let lratCount := (s.toList.filter fun n => (n.toString.toLower.splitOn "lrat").length > 1).length
+  if lratCount != 0 then
+    throwError s!"FAIL: closure has {lratCount} LRAT-named constants"
+  IO.println "PASS"

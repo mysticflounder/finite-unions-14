@@ -3,9 +3,17 @@ The trees are not in the repository. Run all commands from a working directory t
 dpll.cpp and replay.cpp and has a trees/ subdirectory.
 
 Sources
-  dpll.cpp    sha256 7241423f77c041cf650b4c66e96ba25184f15ef629c45847842fa1c37e9ba1cc
+  dpll.cpp    sha256 0ca7500fc61d30801e9ea8e026013f6992c939a7628268907e8121da209b3ba9
   replay.cpp  sha256 a7874500ff514695edb99d51bf09b20846e5b7d86986084496a9a607ea8833e9  (independent checker; shares no code with dpll.cpp)
   compiler    Apple clang version 21.0.0 (clang-2100.4.1.1); Target: arm64-apple-darwin27.2.0
+  dpll.cpp refuses --fix together with --sym (exit 2): the orbit pruning ignores the --fix
+  assignments and could report UNSAT for a satisfiable input. No command below uses --fix.
+  With this dpll.cpp all nine trees below were regenerated on 2026-12-12: same sha256, replay
+  result=OK, failures=0. Regression, with fix.txt holding the lines "53 1", "43 2", "42 0", "63 1":
+    ./dpll --D 6 --case 6 0 0 --fix fix.txt --sym    exit 2 (refused)
+    ./dpll --D 6 --case 6 0 0 --fix fix.txt          result=SAT, exit 10
+    ./dpll --D 6 --case 6 0 0 --sym                  result=SAT, exit 10
+    ./dpll --D 6 --case 6 0 0                        result=SAT, exit 10
 Build
   clang++ -O3 -std=c++17 -march=native -o dpll dpll.cpp
   clang++ -O3 -std=c++17 -march=native -Wall -o replay replay.cpp

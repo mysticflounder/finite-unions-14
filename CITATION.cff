@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The two-set finite unions number in three colours is 14"
+authors:
+  - family-names: McKenna
+    given-names: Adam
+repository-code: "https://github.com/mysticflounder/finite-unions-14"
+license: Apache-2.0
+keywords:
+  - finite unions theorem
+  - union-free colourings
+  - Schur numbers
+  - Ramsey numbers
+  - Lean 4
+  - SAT
