@@ -1,6 +1,6 @@
 # FU₂(3) = 14
 
-A note and a Lean 4 proof of this statement: every 3-colouring of the nonempty subsets of {1, …, 14} has two disjoint nonempty subsets X and Y such that X, Y and X ∪ Y have the same colour, and the nonempty subsets of {1, …, 13} have a 3-colouring with no such pair. So FU₂(3) = 14, where FU₂(k) is the least n such that the nonempty subsets of {1, …, n} are not a union of k union-free collections.
+A note and a Lean 4 proof of this statement: every 3-colouring of the nonempty subsets of {1, …, 14} has two disjoint nonempty subsets X and Y such that X, Y and X ∪ Y have the same colour, and the nonempty subsets of {1, …, 13} have a 3-colouring with no such pair. So FU₂(3) = 14, where FU₂(k), for k ≥ 1, is the least n such that the nonempty subsets of {1, …, n} are not a union of k union-free collections.
 
 ```lean
 def UnionFreeColoring {k : ℕ} (n : ℕ) (f : Finset (Fin n) → Fin k) : Prop :=
@@ -48,7 +48,7 @@ FU2(3) = 14 AXIOM AUDIT PASS: 1672 theorems across 421 modules (409 certificate 
 
 The audit fails unless every theorem of the library depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. So no theorem uses `sorry`, `native_decide` or an added axiom.
 
-The recorded run of the last command took 25,461 CPU seconds with `LEAN_NUM_THREADS=12`, and one Lean process reached 12.3 GiB. Section 5 of the note describes it, and its log and records are in `scripts/fu2-3-lean/audit-build-*`.
+The recorded build of the audit target, from an empty build directory through a local wrapper around `lake build`, took 25,461 CPU seconds with `LEAN_NUM_THREADS=12`, and one Lean process reached 12.3 GiB. Section 5 of the note describes it; `scripts/fu2-3-lean/README.md` gives the exact command, and its log and records are in `scripts/fu2-3-lean/audit-build-*`.
 
 The workflow `.github/workflows/lean.yml` builds the default target and the certificate pieces of the case (5, 2, 2) only.
 

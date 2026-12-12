@@ -490,9 +490,10 @@ peak resident set of $12.3$ GiB in one process. A second run with `--no-build` t
 every target up to date. The audit module passed. It checked that every `ClassicalSchur`
 module it imports is one of the $421$ above, and that the $1672$ theorems of these modules,
 generated ones included, depend on no axiom outside `propext`, `Classical.choice` and
-`Quot.sound`. The script `scripts/fu2-3-lean/dependency_closure.lean` lists, by module, the
-$27269$ constants that `finiteUnionsTwo_three` depends on, those of Lean and Mathlib included;
-each of the $421$ modules contributes at least one. The build log, the output of that script
+`Quot.sound`. The script `scripts/fu2-3-lean/dependency_closure.lean` counts the $27269$
+constants that `finiteUnionsTwo_three` depends on, those of Lean and Mathlib included, and
+lists by module the ones from this library; each of the $421$ modules contributes at least
+one. The build log, the output of that script
 and, for each module, the SHA-256 of its source with the source, olean and dependency hashes
 Lake recorded are in the directory `scripts/fu2-3-lean/`, as `audit-build-2026-12-12.log`,
 `audit-build-closure-2026-12-12.txt` and `audit-build-record-2026-12-12.tsv`. The log omits three status lines of the

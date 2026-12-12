@@ -1,0 +1,4 @@
+ℹ [9380/9380] Replayed ClassicalSchur.FiniteUnionsFourteenAudit
+info: ClassicalSchur/FiniteUnionsFourteenAudit.lean:41:0: FU2(3) = 14 AXIOM AUDIT PASS: 1672 theorems across 421 modules (409 certificate or assembly modules)
+All targets up-to-date (9380 jobs).
+EXIT 0
