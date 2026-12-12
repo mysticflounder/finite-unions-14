@@ -28,7 +28,7 @@ The build was run at commit 0063433 of this repository, from `lean/` with an emp
 around `lake build` that first runs `lake exe cache get`:
 
 ```
-LAKE_BUILD_NO_REFRESH=1 LEAN_NUM_THREADS=12 /usr/bin/time -l lake-build ClassicalSchur.FiniteUnionsFourteenAudit
+LAKE_BUILD_NO_REFRESH=1 LEAN_NUM_THREADS=12 LEAN_ROOT=$PWD /usr/bin/time -l lake-build ClassicalSchur.FiniteUnionsFourteenAudit
 ```
 
 The wrapper passes `-M 16384` to each Lean process, as `lean/lakefile.toml` does. The last
