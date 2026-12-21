@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "theorem_names": ["FiniteUnionsClaims.upperBound_two_three_fourteen"]
+}
