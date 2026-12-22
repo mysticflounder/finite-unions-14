@@ -1,0 +1,32 @@
+# nanoda_bin (macOS, arm64) on the same export; exit 0. nanoda printed nothing; this is its configuration and the output of /usr/bin/time -l
+{
+  "export_file_path": "solution.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "num_threads": 4,
+  "nat_extension": true,
+  "string_extension": true
+}
+     3848.95 real     14752.01 user       547.70 sys
+         41125347328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+           270366787  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             2115759  involuntary context switches
+      75688293791009  instructions retired
+      45868668816847  cycles elapsed
+         36931775944  peak memory footprint

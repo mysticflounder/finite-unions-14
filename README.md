@@ -75,7 +75,7 @@ runs the `lake comparator` of the project's Lean toolchain. It builds the proof 
 
 It accepted the proof on 2026-12-22, in an Ubuntu 24.04 ARM64 virtual machine (`lean/comparator/logs/comparator-2026-12-22.log`). The kernel check ran on one thread for most of the 5 h 51 min of that run and reached 11.4 GiB. That run reused the compiled files of an earlier run in the same machine, which built them from source with 10 CPUs, with at most 12.2 GiB in one Lean process. The log of the earlier run, `build-2026-12-22.log`, leaves out the download progress lines. It ends without a verdict: that version of the script also ran the kernel con-ron, which used up the memory, and the run was stopped.
 
-Outside Comparator, on macOS, the independent kernels nanoda and con-ron, both bundled with the toolchain, accepted the exported proof. nanoda used 15,300 CPU seconds and 41 GB, con-ron 27,214 CPU seconds and 69 GB, each with 4 threads.
+Outside Comparator, on macOS, the independent kernels nanoda and con-ron, both bundled with the toolchain, accepted the exported proof. nanoda used 15,300 CPU seconds and 41 GB, con-ron 27,214 CPU seconds and 69 GB, each with 4 threads. Their logs are `nanoda-2026-12-21.log` and `con-ron-2026-12-21.log` in `lean/comparator/logs/`.
 
 ### SAT check
 
