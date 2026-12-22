@@ -5,7 +5,7 @@
 # bundled kernels nanoda and con-ron accept it.
 #
 # It needs Linux with bubblewrap (bwrap) and jq. It builds all certificate files, so it needs
-# several CPU-hours and more than 16 GB of memory; see ../../README.md.
+# many CPU-hours and more than 64 GB of memory; see ../../README.md.
 #
 # Exits 0 only when lake comparator accepts the solution.
 set -euo pipefail
@@ -27,12 +27,15 @@ for tool in leanexport nanoda_bin con-ron; do
   }
 done
 
-# config.json with the toolchain's own nanoda and con-ron added as external kernels.
+# config.json with the toolchain's own nanoda and con-ron added as external kernels. By default
+# con-ron starts one worker per CPU, up to 16, and its memory use grows with the workers: 10 workers
+# needed more than 120 GiB on this proof. The number of workers does not change its verdict.
+con_ron_jobs="${CON_RON_JOBS:-4}"
 config="$(mktemp "${TMPDIR:-/tmp}/fu2-comparator-config.XXXXXX")"
 trap 'rm -f "$config"' EXIT
-jq --arg prefix "$prefix" '.external_kernels = {
+jq --arg prefix "$prefix" --arg jobs "--jobs=$con_ron_jobs" '.external_kernels = {
       "nanoda": [($prefix + "/bin/nanoda_bin")],
-      "con-ron": [($prefix + "/bin/con-ron")]
+      "con-ron": [($prefix + "/bin/con-ron"), $jobs]
     }' comparator/config.json >"$config"
 
 echo "== lake comparator ($(cat lean-toolchain)) =="
