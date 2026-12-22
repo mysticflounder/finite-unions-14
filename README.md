@@ -27,6 +27,7 @@ A colouring `f` also gives a colour to the empty set; `UnionFreeColoring` puts n
 | `lean/ClassicalSchur/FiniteUnionsCover.lean` | The reduction of the 24 patterns to five cases. |
 | `lean/ClassicalSchur/FiniteUnionsTree/` | The tree checker (`Checker.lean`), the proof of its soundness (`Sound.lean`), the certificate files of the five cases (`Case522/`, `Case740/`, `Case1020/`, `Case1210/`, `Case1400/`) and the theorem `finiteUnionsTwo_three` (`Fourteen.lean`). |
 | `lean/ClassicalSchur/FiniteUnionsFourteenAudit.lean` | The axiom audit. |
+| `lean/comparator/` | The Comparator package: `FU₂(3) ≤ 14` stated with Mathlib's definitions only (`Challenge.lean`), its proof from this library (`Bridge.lean`, `Solution.lean`), the configuration, the script that runs the check, and its logs. |
 | `scripts/fu2-3/` | The SAT check of Section 4 of the note: the CNF generator, the driver and the solver logs. The Lean proof does not use it. |
 | `scripts/fu2-3-lean/` | The tree search (`dpll.cpp`) and an independent replay checker (`replay.cpp`), with the commands and SHA-256 digests in `MANIFEST.txt`; the dependency-closure script; the record of the build described in Section 5 of the note. |
 | `scripts/kernel-certificate-emitters/emit_fu2tree.cpp` | Turns the search trees into the certificate files. |
@@ -52,7 +53,33 @@ The recorded build of the audit target, from an empty build directory through a 
 
 The workflow `.github/workflows/lean.yml` builds the default target and the certificate pieces of the case (5, 2, 2) only.
 
-The SAT check needs `clang++`, `cadical` and `cake_lpr` on the path. Run it from the repository root:
+### Comparator
+
+`lean/comparator/Challenge.lean` imports only Mathlib and states the upper bound without any definition of this project:
+
+```lean
+theorem FiniteUnionsClaims.upperBound_two_three_fourteen :
+    ∀ c : Finset (Fin 14) → Fin 3,
+      ∃ X : Fin 2 → Finset (Fin 14), (∀ i, (X i).Nonempty) ∧
+        Pairwise (fun i j => Disjoint (X i) (X j)) ∧
+        ∃ color : Fin 3, ∀ I : Finset (Fin 2), I.Nonempty → c (I.biUnion X) = color
+```
+
+This is `UpperBound 2 3 14` of [leaps-in-bounds](https://github.com/daniel-munro/leaps-in-bounds) with its definitions unfolded. On Linux with bubblewrap,
+
+```sh
+lean/comparator/verify-comparator.sh
+```
+
+runs the `lake comparator` of the project's Lean toolchain. It builds the proof in a sandbox and checks that `Solution.lean` proves exactly this statement, that the proof uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, and that Lean's kernel accepts it.
+
+It accepted the proof on 2026-12-22, in an Ubuntu 24.04 ARM64 virtual machine (`lean/comparator/logs/comparator-2026-12-22.log`). The kernel check ran on one thread for most of the 5 h 51 min of that run and reached 11.4 GiB. That run reused the compiled files of an earlier run in the same machine, which built them from source with 10 CPUs, with at most 12.2 GiB in one Lean process. The log of the earlier run, `build-2026-12-22.log`, leaves out the download progress lines. It ends without a verdict: that version of the script also ran the kernel con-ron, which used up the memory, and the run was stopped.
+
+Outside Comparator, on macOS, the independent kernels nanoda and con-ron, both bundled with the toolchain, accepted the exported proof. nanoda used 15,300 CPU seconds and 41 GB, con-ron 27,214 CPU seconds and 69 GB, each with 4 threads.
+
+### SAT check
+
+The SAT check is independent of the Lean proof. It splits the upper bound by how many of the 14 singletons get each colour, up to renaming the colours. This gives 24 CNF formulas, and CaDiCaL finds each one unsatisfiable, with an LRAT certificate that the verified checker `cake_lpr` accepts. The script also checks the 3-colouring for n = 13 directly. It needs `clang++`, `cadical` and `cake_lpr` on the path. Run it from the repository root:
 
 ```sh
 uv run --no-project python scripts/fu2-3/verify_fu2_3.py
